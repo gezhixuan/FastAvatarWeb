@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>FastAvatar — Instant 3DGS for Faces from Single Unconstrained Poses</title>
+    
+      <!-- Social cards (optional) -->
+      <meta property="og:title" content="FastAvatar: Instant 3D Gaussian Splatting for Faces" />
+      <meta property="og:type" content="website" />
+      <meta property="og:image" content="assets/img/teaser_2.png" />
+      <meta property="og:description" content="Real-time 3D face reconstruction and animation from a single image using 3D Gaussian Splatting." />
+    
+      <style>
+        :root{
+          --maxw: 980px;
+          --text: #111827;
+          --muted:#6b7280;
+          --bg:#ffffff;
+          --soft:#f3f4f6;
+          --pill:#eef2ff;
+          --link:#335dff;
+          --border:#e5e7eb;
+        }
+        @media (prefers-color-scheme: dark){
+          :root{
+            --text:#e5e7eb; --muted:#9ca3af; --bg:#0b0f19;
+            --soft:#0f1424; --pill:#111a3a; --link:#7aa2ff; --border:#1f2937;
+          }
+          body{color-scheme: dark;}
+        }
+        *{box-sizing:border-box}
+        body{
+          margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+          color:var(--text); background:var(--bg); line-height:1.6;
+        }
+        a{color:var(--link); text-decoration:none}
+        a:hover{text-decoration:underline}
+        .container{max-width:var(--maxw); margin:0 auto; padding:0 16px}
+        header{padding:56px 16px 28px; text-align:center}
+        h1{font-size:44px; line-height:1.15; margin:0}
+        .venue{color:var(--muted); font-size:22px; margin-top:14px}
+        .authors{margin-top:18px; font-size:18px; line-height:2}
+        .affils{color:var(--muted); margin-top:8px}
+        .btns{margin-top:26px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+        .btn{
+          display:inline-flex; align-items:center; gap:8px;
+          padding:12px 18px; border-radius:999px; background:var(--pill); color:var(--text);
+          border:1px solid var(--border); font-weight:600;
+        }
+        .btn svg{width:18px; height:18px; flex:none}
+        section{padding:26px 0}
+        h2{font-size:28px; margin:4px 0 10px}
+        .hero{
+          display:flex; gap:22px; align-items:center; justify-content:center;
+          margin:22px auto 6px; max-width:var(--maxw);
+          flex-wrap:wrap;
+        }
+        .hero img{width:min(420px, 100%); border-radius:14px; border:1px solid var(--border)}
+        .caption{color:var(--muted); font-size:14px; text-align:center; margin-top:8px}
+        figure{margin:18px 0}
+        .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:14px}
+        pre{background:var(--soft); padding:14px; border-radius:10px; overflow:auto; border:1px solid var(--border)}
+        code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace}
+        .copybar{display:flex; justify-content:space-between; align-items:center; gap:12px; margin:8px 0}
+        .copybtn{padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--pill); cursor:pointer}
+        footer{border-top:1px solid var(--border); margin-top:28px; padding:22px 0; color:var(--muted); font-size:14px}
+        .kicker{color:var(--muted); font-size:18px}
+      </style>
+    </head>
+    <body>
+    
+      <!-- HERO -->
+      <header class="container">
+        <h1>FastAvatar: Instant 3D Gaussian Splatting for Faces from Single Unconstrained Poses</h1>
+        <div class="venue">Under Review at 3DV 2026</div>
+    
+        <!-- Authors (exact names; each links to email) -->
+        <div class="authors">
+          <a href="https://hliang2.github.io/">Hao Liang</a> &nbsp;&nbsp;
+          <a href="mailto:zg33@rice.edu">Zhixuan Ge</a> &nbsp;&nbsp;
+          <a href="mailto:ashish.tiwari@iitgn.ac.in">Ashish Tiwari</a> &nbsp;&nbsp;
+          <a href="mailto:s.majee@samsung.com">Soumendu Majee</a> &nbsp;&nbsp;
+          <a href="mailto:dilshan.g@samsung.com">Dilshan Godaliyadda</a> &nbsp;&nbsp;
+          <a href="https://profiles.rice.edu/faculty/ashok-veeraraghavan">Ashok Veeraraghavan</a> &nbsp;&nbsp;<br>
+          <a href="https://www.guhabalakrishnan.com/">Guha Balakrishnan</a>
+        </div>
+    
+        <!-- Affiliations line (exact text from your LaTeX) -->
+        <div class="affils">
+          Rice University, Houston, TX, USA &nbsp;•&nbsp; Samsung Research America, Dallas, TX, USA
+        </div>
+    
+        <!-- Buttons -->
+        <div class="btns">
+          <a class="btn" href="#" id="paperLink" aria-label="Paper PDF">
+            <!-- doc icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3h6l4 4v14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.4"/><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.4"/></svg>
+            Paper
+          </a>
+
+          <a class="btn" href="https://github.com/gezhixuan/FastAvatarWeb.git" id="codeLink" aria-label="Code">
+            <!-- code icon -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3" stroke="currentColor" stroke-width="1.4"/><path d="M14 6l-4 12" stroke="currentColor" stroke-width="1.4"/></svg>
+            Code (Coming Soon)
+          </a>
+          <!-- <a class="btn" href="#" id="videoLink" aria-label="Video">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 6l10 6-10 6V6z" stroke="currentColor" stroke-width="1.4"/></svg>
+            Video
+          </a> -->
+          <a class="btn" href="#bibtex" aria-label="BibTeX">BibTeX</a>
+        </div>
+      </header>
+    
+
+    
+      <!-- TEASER -->
+      <section id="teaser" class="container">
+        <div class="hero">
+          <img src="assets/img/teaser_2.png" alt="Teaser visualization of FastAvatar results" style="width:100%; max-width:900px;" />
+        </div>
+        <div style="max-width:800px; margin:0 auto; padding:20px 0;">
+          <p class="kicker"><strong>FastAvatar enables real-time 3D face reconstruction and animation from a single image.</strong></p>
+          <p>
+            (a) Given an input face image from an arbitrary pose, FastAvatar predicts a full 3D Gaussian
+            Splatting (3DGS) representation in a single forward pass in under 10&nbsp;ms to support
+            high-quality novel view synthesis. (b) FastAvatar also enables real-time expression
+            manipulation via latent space traversals, e.g., shouting ↔ neutral, with consistent identity
+            and photorealism from all viewpoints without requiring any per-subject optimization.
+          </p>
+        </div>
+      </section>
+    
+      <!-- ABSTRACT -->
+      <section id="abstract" class="container">
+        <h2>Abstract</h2>
+        <p>
+          We present FastAvatar, a pose-invariant, feed-forward framework that can generate a 3D Gaussian
+          Splatting (3DGS) model from a single face image from an arbitrary pose in near-instant time (≤10ms).
+          FastAvatar uses a novel encoder-decoder neural network design to achieve both fast fitting and identity
+          preservation regardless of input pose. First, FastAvatar constructs a 3DGS face “template” model from
+          a training dataset of faces with multi-view captures. Second, FastAvatar encodes the input face image
+          into an identity-specific and pose-invariant latent embedding, and decodes this embedding to predict
+          residuals to the structural and appearance parameters of each Gaussian in the template 3DGS model.
+          By only inferring residuals in a feed-forward fashion, model inference is fast and robust. FastAvatar
+          significantly outperforms existing feed-forward face 3DGS methods (e.g., GAGAvatar) in reconstruction
+          quality, and runs 1000 × faster than per-face optimization methods (e.g., FlashAvatar, GaussianAvatars
+          and GASP). In addition, FastAvatar’s novel latent space design supports real-time identity interpolation
+          and attribute editing which is not possible with any existing feed-forward 3DGS face generation
+          framework. FastAvatar’s combination of excellent reconstruction quality and speed expands the scope of
+          3DGS for photorealistic avatar applications in consumer and interactive systems.
+        </p>
+      </section>
+    
+      <!-- METHOD -->
+      <section id="method" class="container">
+        <h2>Method</h2>
+        <figure>
+          <img src="assets/img/method_framework.png" alt="Method diagram" style="width:100%; border-radius:12px; border:1px solid var(--border)" />
+          <figcaption class="caption">FastAvatar framework overview</figcaption>
+        </figure>
+        
+        <p>
+          <strong>(a) Template 3DGS face model construction.</strong> FastAvatar constructs a template 3DGS face model 𝒯 by averaging parameters of Gaussians across 3DGS models fit on a training set of subjects.
+        </p>
+        
+        <p>
+          <strong>(b) Encoder-Decoder Pipeline.</strong> FastAvatar uses an encoder-decoder architecture to map an input image to parameter offsets of the template 3DGS model constructed in (a). We train the decoder to predict parameter offsets for each Gaussian conditioned on subject-specific and Gaussian-specific embedding vectors. We train the encoder to map multi-pose images of the same identity to the same subject-specific embedding. At inference time, FastAvatar passes an image into the encoder to generate a subject-specific embedding, and decodes this embedding to obtain Gaussian-specific parameter offsets, that, combined with template 𝒯, yields a full 3DGS avatar in real time (≤10ms).
+        </p>
+        
+
+      </section>
+    
+      <!-- RESULTS -->
+      <section id="results" class="container">
+        <h2>Results</h2>
+        
+        <h3>Single Image Training Results</h3>
+        <figure>
+          <img src="assets/img/comparison.png" alt="Qualitative comparison with baselines" style="width:100%; border-radius:12px; border:1px solid var(--border)" />
+        </figure>
+        <p>
+          <strong>Qualitative comparison on single-image novel view synthesis.</strong> Given a single input at an arbitrary pose (left column), we compare outputs of DiffusionRig, GAGAvatar, Arc2Avatar, FlashAvatar, and GaussianAvatars (GA), and FastAvatar (our method) both with and without inference-time optimization. DiffusionRig and GAGAvatar degrade severely under non-frontal or oblique inputs, often collapsing identity or producing blurry geometry. Arc2Avatar generates synthetic-looking faces with low fidelity and unnatural textures. GA and FlashAvatar perform reasonably near the input view but fail when synthesizing distant novel views, showing distorted or incomplete structures. In contrast, FastAvatar (our method) maintains consistent identity and geometry across all poses. The feed-forward mode (10ms) delivers stable reconstructions, while the full version (3s) achieves near ground-truth quality.
+        </p>
+        
+        <h3>Latent Space Traversal Results</h3>
+        <figure>
+          <img src="assets/img/traversal.png" alt="Latent space traversals revealing semantic control" style="width:100%; border-radius:12px; border:1px solid var(--border)" />
+        </figure>
+        <p>
+          <strong>Latent space traversals revealing semantic control.</strong> Our latent space supports smooth and disentangled manipulations. <strong>Identity interpolation (left):</strong> Linear blending between ID1 and ID2 yields continuous, realistic transitions. <strong>Attribute traversals (middle/right):</strong> Semantic directions discovered via SVM allow targeted edits—hair length from short to long, and expression from neutral to disgust—while preserving identity. For each result we show two novel views to validate 3D consistency. Additional traversals with more identities, expressions, and viewpoints are provided in Supplementary.
+        </p>
+      </section>
+    
+      <!-- BIBTEX -->
+      <section id="bibtex" class="container">
+        <h2>BibTeX</h2>
+        <div class="copybar">
+          <div class="kicker">Cite our paper</div>
+          <button class="copybtn" onclick="copyBibTex()">Copy</button>
+        </div>
+        <pre><code id="bibtexBlock">@article{liang2025fastavatar,
+      title={FastAvatar: Instant 3D Gaussian Splatting for Faces from Single Unconstrained Poses},
+      author={Liang, Hao and Ge, Zhixuan and Tiwari, Ashish and Majee, Soumendu and Godaliyadda, Dilshan and Veeraraghavan, Ashok and Balakrishnan, Guha},
+      journal={arXiv preprint arXiv:xxxx.xxxxx},
+      year={2025}
+    }</code></pre>
+      </section>
+    
+      <!-- <footer>
+        <div class="container">
+          <div>
+            <strong>Contact (emails as in author list):</strong>
+            hl106@rice.edu · zg33@rice.edu · ashish.tiwari@iitgn.ac.in · s.majee@samsung.com ·
+            dilshan.g@samsung.com · vashok@rice.edu · guha@rice.edu
+          </div>
+          <div style="margin-top:6px">
+            © 2025 Zhixuan Ge. This site is a simple static page (no frameworks); host on GitHub Pages.
+          </div>
+        </div>
+      </footer> -->
+    
+      <script>
+        function copyBibTex(){
+          const el = document.getElementById('bibtexBlock');
+          const range = document.createRange();
+          range.selectNode(el);
+          const sel = window.getSelection();
+          sel.removeAllRanges(); sel.addRange(range);
+          try{
+            document.execCommand('copy');
+            alert('BibTeX copied to clipboard.');
+          }catch(e){ alert('Select and copy manually.'); }
+          sel.removeAllRanges();
+        }
+      </script>
+    </body>
+    </html>
